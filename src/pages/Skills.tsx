@@ -1,6 +1,5 @@
 import { PageTransition } from "../components/PageTransition";
 import { skills, certifications } from "../data";
-import { Award, Globe } from "lucide-react";
 
 export function Skills() {
   // Group technical skills by category
@@ -42,8 +41,7 @@ export function Skills() {
           <div className="space-y-8">
             {/* Certifications */}
             <section className="space-y-6">
-              <h2 className="text-2xl font-semibold border-b border-border pb-2 flex items-center gap-2">
-                <Award size={22} className="text-primary" />
+              <h2 className="text-2xl font-semibold border-b border-border pb-2">
                 Certifications
               </h2>
               <div className="space-y-4">
@@ -81,8 +79,7 @@ export function Skills() {
 
             {/* Languages */}
             <section className="space-y-6">
-              <h2 className="text-2xl font-semibold border-b border-border pb-2 flex items-center gap-2">
-                <Globe size={22} className="text-primary" />
+              <h2 className="text-2xl font-semibold border-b border-border pb-2">
                 Languages
               </h2>
               <div className="space-y-4">

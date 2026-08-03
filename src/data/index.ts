@@ -83,7 +83,7 @@ export const skills = {
     "Ethical Mindset"
   ],
   languages: [
-    { name: "English", proficiency: "TOEIC Listening & Reading: 950 / 990 (Advanced Proficiency)" },
+    { name: "English", proficiency: "Comprehensive reading and writing skills" },
     { name: "Vietnamese", proficiency: "Native" },
   ],
 };
