@@ -61,13 +61,13 @@ export function Resume() {
 
         {/* Tabs Section */}
         <section className="space-y-6">
-          <div className="inline-flex items-center w-full md:w-auto p-1.5 bg-muted/50 rounded-xl border border-border/50 relative">
+          <div className="grid grid-cols-3 p-1.5 bg-muted/50 rounded-xl border border-border/50 relative max-w-lg">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={cn(
-                  "flex-1 md:flex-initial px-4 md:px-6 py-2.5 text-sm md:text-base font-medium transition-colors rounded-lg relative z-10 text-center",
+                  "px-2 md:px-4 py-2.5 text-sm md:text-base font-medium transition-colors rounded-lg relative z-10 text-center flex items-center justify-center",
                   activeTab === tab.id
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground"
@@ -79,7 +79,7 @@ export function Resume() {
 
             {/* Animated Tab Indicator */}
             <div
-              className="absolute top-1.5 bottom-1.5 w-[calc(33.333%-0.25rem)] bg-background border border-border/50 shadow-sm rounded-lg transition-transform duration-300 ease-out z-0"
+              className="absolute top-1.5 bottom-1.5 left-1.5 w-[calc(33.333%-0.25rem)] bg-background border border-border/50 shadow-sm rounded-lg transition-transform duration-300 ease-out z-0"
               style={{ transform: `translateX(${activeIndex * 100}%)` }}
             />
           </div>
