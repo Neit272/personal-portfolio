@@ -1,5 +1,6 @@
 import { PageTransition } from "../components/PageTransition";
-import { skills } from "../data";
+import { skills, certifications } from "../data";
+import { Award, Globe } from "lucide-react";
 
 export function Skills() {
   // Group technical skills by category
@@ -12,7 +13,7 @@ export function Skills() {
       <div className="max-w-4xl mx-auto space-y-12">
         <div className="space-y-2">
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Skills & Expertise</h1>
-          <p className="text-muted-foreground text-lg">A comprehensive overview of my technical and professional skills.</p>
+          <p className="text-muted-foreground text-lg">A comprehensive overview of my technical skills, certifications, and languages.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -39,6 +40,30 @@ export function Skills() {
           </section>
 
           <div className="space-y-8">
+            {/* Certifications */}
+            <section className="space-y-6">
+              <h2 className="text-2xl font-semibold border-b border-border pb-2 flex items-center gap-2">
+                <Award size={22} className="text-primary" />
+                Certifications
+              </h2>
+              <div className="space-y-4">
+                {certifications.map((cert) => (
+                  <div key={cert.id} className="bg-card border border-border rounded-xl p-4 shadow-sm space-y-2 hover:border-primary/50 transition-all">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <h3 className="font-semibold text-lg">{cert.title}</h3>
+                        <p className="text-sm text-muted-foreground">{cert.issuer}</p>
+                      </div>
+                      <span className="px-3 py-1 bg-primary/10 text-primary font-bold text-sm rounded-full whitespace-nowrap">
+                        {cert.score}
+                      </span>
+                    </div>
+                    <p className="text-sm text-muted-foreground">{cert.description}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
             {/* Soft Skills */}
             <section className="space-y-6">
               <h2 className="text-2xl font-semibold border-b border-border pb-2">Soft Skills</h2>
@@ -56,7 +81,10 @@ export function Skills() {
 
             {/* Languages */}
             <section className="space-y-6">
-              <h2 className="text-2xl font-semibold border-b border-border pb-2">Languages</h2>
+              <h2 className="text-2xl font-semibold border-b border-border pb-2 flex items-center gap-2">
+                <Globe size={22} className="text-primary" />
+                Languages
+              </h2>
               <div className="space-y-4">
                 {skills.languages.map((lang) => (
                   <div key={lang.name} className="bg-card border border-border rounded-xl p-4 shadow-sm flex flex-col gap-1">
@@ -72,3 +100,4 @@ export function Skills() {
     </PageTransition>
   );
 }
+

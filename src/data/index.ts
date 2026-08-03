@@ -83,10 +83,21 @@ export const skills = {
     "Ethical Mindset"
   ],
   languages: [
-    { name: "English", proficiency: "Comprehensive reading and writing skills" },
+    { name: "English", proficiency: "TOEIC Listening & Reading: 950 / 990 (Advanced Proficiency)" },
     { name: "Vietnamese", proficiency: "Native" },
   ],
 };
+
+export const certifications = [
+  {
+    id: 1,
+    title: "TOEIC Listening & Reading",
+    score: "950 / 990",
+    issuer: "Educational Testing Service (ETS)",
+    description: "Demonstrated high-level English fluency and comprehension in business and academic environments.",
+  },
+];
+
 
 export const projects = [
   {
