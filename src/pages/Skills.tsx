@@ -50,7 +50,9 @@ export function Skills() {
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <h3 className="font-semibold text-lg">{cert.title}</h3>
-                        <p className="text-sm text-muted-foreground">{cert.issuer}</p>
+                        <p className="text-sm text-muted-foreground">
+                          {cert.issuer} · {cert.issued}
+                        </p>
                       </div>
                       <span className="px-3 py-1 bg-primary/10 text-primary font-bold text-sm rounded-full whitespace-nowrap">
                         {cert.score}

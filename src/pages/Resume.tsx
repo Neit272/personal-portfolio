@@ -5,14 +5,14 @@ import { cn } from "../utils/cn";
 import { MapPin, Mail, Phone, Calendar, User } from "lucide-react";
 
 const tabs = [
-  { id: "education", label: "Education" },
   { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
 
 export function Resume() {
-  const [activeTab, setActiveTab] = useState<TabId>("education");
+  const [activeTab, setActiveTab] = useState<TabId>("experience");
   const activeIndex = tabs.findIndex((t) => t.id === activeTab);
 
   return (
@@ -111,9 +111,11 @@ export function Resume() {
                       </span>
                       <h3 className="text-xl font-semibold">{item.role}</h3>
                       <p className="text-lg text-muted-foreground">{item.company}</p>
-                      <p className="text-muted-foreground leading-relaxed mt-2">
-                        {item.description}
-                      </p>
+                      <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground leading-relaxed mt-3">
+                        {item.highlights.map((bullet, idx) => (
+                          <li key={idx}>{bullet}</li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
                 ))}
