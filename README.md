@@ -1,6 +1,6 @@
 # Personal Portfolio
 
-**Live Demo:** [https://trtieens-personal-portfolio.vercel.app/](https://trtieens-personal-portfolio.vercel.app/)
+**Live Demo:** [https://www.trtieens.id.vn/](https://www.trtieens.id.vn/)
 
 This is a personal portfolio website built with React, Vite, Tailwind CSS, and Framer Motion. It showcases my personal info, resume, skills, projects, and provides a contact form.
 
