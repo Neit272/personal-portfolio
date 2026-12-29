@@ -2,37 +2,36 @@
 
 **Live Demo:** [https://www.trtieens.id.vn/](https://www.trtieens.id.vn/)
 
-This is a personal portfolio website built with React, Vite, Tailwind CSS, and Framer Motion. It showcases my personal info, resume, skills, projects, and provides a contact form.
+Personal engineering portfolio built with React 19, TypeScript, Vite, Tailwind CSS v4, React Router v7, and Framer Motion. Showcases fullstack products, applied AI/ML projects, and application security work alongside resume, skills, and verified contact workflows.
 
-## Technologies Used
+## Key Features
 
-- **Framework:** React.js
-- **Build Tool:** Vite
-- **Styling:** Tailwind CSS
-- **Routing:** React Router v6
-- **Animations:** Framer Motion (motion/react)
-- **Icons:** Lucide React
+- **Home:** Introduction, career focus, quick links to projects, and direct CV download (`/CV.pdf`).
+- **Resume:** Tabbed experience and education timeline with responsive layout.
+- **Skills:** Categorized technical stack (AI & ML, Web Development, Cybersecurity), TOEIC certification, and languages.
+- **Projects:** 8 curated projects across **Fullstack**, **AI & ML**, and **Security** with category filters, technology filters, keyword search, concrete engineering highlights, live demos, and public GitHub links.
+- **Contact:** Accessible inline validation with Web3Forms integration and honest `mailto:` fallback when form delivery credentials are not configured.
+- **Dark Mode:** Light and dark theme support.
 
-## Running Locally
+## Local Setup & Verification
 
-**Prerequisites:** Node.js installed on your machine.
+```bash
+npm ci
+npm run lint
+npm test
+npm run build
+```
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open the browser to see the app at `http://localhost:3000` (or the port specified by Vite).
+Run local dev server:
 
-## Features
+```bash
+npm run dev
+```
 
-- **Homepage:** Hero section with introduction and quick CTA links.
-- **Resume:** Detailed education and experience utilizing active tabs.
-- **Skills:** Categorized technical skills, progress bars, and soft skills grid.
-- **Projects:** Data-driven projects lists with searching and technology-based filtering.
-- **Contact:** Responsive and validated contact form with simulated submission state.
-- **Dark Mode:** Support for both light and dark themes.
+## Automated Tests
+
+Vitest (`tests/portfolio.test.ts`) validates:
+
+- Project ID uniqueness, valid categories, required highlights/technologies, HTTPS URL format, and existence of every thumbnail in `public/projects/`.
+- Public GitHub repository coverage across Fullstack, AI & ML, and Security.
+- Contact form validation boundaries and encoded `mailto:` fallback generation.

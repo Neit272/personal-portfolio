@@ -1,112 +1,81 @@
 import { useState } from "react";
 import type { FormEvent, ChangeEvent } from "react";
 import { PageTransition } from "../components/PageTransition";
-import { Send, CheckCircle2, AlertCircle } from "lucide-react";
+import { Send, CheckCircle2, AlertCircle, Mail } from "lucide-react";
 import { personalInfo } from "../data";
-
-interface FormData {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
-interface FormErrors {
-  name?: string;
-  email?: string;
-  subject?: string;
-  message?: string;
-}
+import {
+  buildMailtoHref,
+  validateContactForm,
+  type ContactFormData,
+  type ContactFormErrors,
+} from "../utils/contactValidation";
 
 export function Contact() {
-  const [formData, setFormData] = useState<FormData>({
+  const [formData, setFormData] = useState<ContactFormData>({
     name: "",
     email: "",
     subject: "",
     message: "",
   });
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [mailtoFallback, setMailtoFallback] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
-  const validate = (): boolean => {
-    const newErrors: FormErrors = {};
-    if (!formData.name.trim()) newErrors.name = "Name is required";
-    
-    if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = "Invalid email format";
-    }
-
-    if (!formData.subject.trim()) newErrors.subject = "Subject is required";
-    
-    if (!formData.message.trim()) {
-      newErrors.message = "Message is required";
-    } else if (formData.message.trim().length < 20) {
-      newErrors.message = "Message must be at least 20 characters";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!validate()) return;
+    setSubmitError(null);
+    setMailtoFallback(null);
 
-    setIsSubmitting(true);
-    
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "MOCK";
+    const newErrors = validateContactForm(formData);
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
 
-    if (accessKey === "MOCK" || !accessKey) {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      setIsSubmitting(false);
-      setIsSuccess(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
-      setErrors({});
-    } else {
-      // Chế độ gửi thật qua API của Web3Forms
-      try {
-        const response = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            access_key: accessKey,
-            ...formData,
-          }),
-        });
-        const result = await response.json();
-        if (result.success) {
-          setIsSuccess(true);
-          setFormData({ name: "", email: "", subject: "", message: "" });
-          setErrors({});
-        } else {
-          console.error("Submission failed", result);
-          alert("Failed to send message. Please try again later.");
-        }
-      } catch (error) {
-        console.error("Error submitting form", error);
-        alert("An error occurred. Please try again later.");
-      } finally {
-        setIsSubmitting(false);
-      }
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+
+    if (!accessKey || accessKey === "MOCK") {
+      const href = buildMailtoHref(personalInfo.email, formData);
+      setMailtoFallback(href);
+      return;
     }
 
-    // Reset success message after 3s
-    setTimeout(() => setIsSuccess(false), 3000);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          ...formData,
+        }),
+      });
+      const result = await response.json();
+      if (result.success) {
+        setIsSuccess(true);
+        setFormData({ name: "", email: "", subject: "", message: "" });
+        setErrors({});
+        setTimeout(() => setIsSuccess(false), 4000);
+      } else {
+        setSubmitError("Failed to send message. Please try again or email me directly.");
+      }
+    } catch {
+      setSubmitError("A network error occurred. Please try again or email me directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
-    // Clear error when user types
-    if (errors[name as keyof FormErrors]) {
+    if (errors[name as keyof ContactFormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
+    if (submitError) setSubmitError(null);
   };
 
   return (
@@ -127,7 +96,10 @@ export function Contact() {
               <div className="space-y-4">
                 <div>
                   <p className="text-sm font-medium text-muted-foreground">Email</p>
-                  <a href={`mailto:${personalInfo.email}`} className="text-foreground hover:text-primary transition-colors">
+                  <a
+                    href={`mailto:${personalInfo.email}`}
+                    className="text-foreground hover:text-primary transition-colors break-all"
+                  >
                     {personalInfo.email}
                   </a>
                 </div>
@@ -151,12 +123,43 @@ export function Contact() {
                   <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4">
                     <CheckCircle2 size={32} />
                   </div>
-                  <h3 className="text-2xl font-bold mb-2">Message Sent!</h3>
-                  <p className="text-muted-foreground">Thank you for reaching out. I'll get back to you as soon as possible.</p>
+                  <h3 className="text-2xl font-bold mb-2">Message Sent</h3>
+                  <p className="text-muted-foreground">
+                    Thank you for reaching out. I will get back to you as soon as possible.
+                  </p>
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="p-4 rounded-xl border border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400 text-sm flex items-start gap-2.5"
+                  >
+                    <AlertCircle size={18} className="shrink-0 mt-0.5" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
+
+                {mailtoFallback && (
+                  <div
+                    role="status"
+                    className="p-4 rounded-xl border border-primary/40 bg-primary/10 text-foreground text-sm space-y-3"
+                  >
+                    <p>
+                      Direct form delivery is not configured in this environment. Your message is
+                      ready to send via your email client.
+                    </p>
+                    <a
+                      href={mailtoFallback}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
+                    >
+                      <Mail size={16} />
+                      Open Email Client
+                    </a>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium">Name</label>
@@ -168,7 +171,9 @@ export function Contact() {
                       onChange={handleChange}
                       disabled={isSubmitting}
                       className={`w-full px-4 py-2.5 bg-background border rounded-xl focus:outline-none focus:ring-2 transition-shadow ${
-                        errors.name ? "border-red-500 focus:ring-red-500/20" : "border-border focus:ring-primary/50"
+                        errors.name
+                          ? "border-red-500 focus:ring-red-500/20"
+                          : "border-border focus:ring-primary/50"
                       }`}
                       placeholder="John Doe"
                     />
@@ -188,7 +193,9 @@ export function Contact() {
                       onChange={handleChange}
                       disabled={isSubmitting}
                       className={`w-full px-4 py-2.5 bg-background border rounded-xl focus:outline-none focus:ring-2 transition-shadow ${
-                        errors.email ? "border-red-500 focus:ring-red-500/20" : "border-border focus:ring-primary/50"
+                        errors.email
+                          ? "border-red-500 focus:ring-red-500/20"
+                          : "border-border focus:ring-primary/50"
                       }`}
                       placeholder="john@example.com"
                     />
@@ -210,7 +217,9 @@ export function Contact() {
                     onChange={handleChange}
                     disabled={isSubmitting}
                     className={`w-full px-4 py-2.5 bg-background border rounded-xl focus:outline-none focus:ring-2 transition-shadow ${
-                      errors.subject ? "border-red-500 focus:ring-red-500/20" : "border-border focus:ring-primary/50"
+                      errors.subject
+                        ? "border-red-500 focus:ring-red-500/20"
+                        : "border-border focus:ring-primary/50"
                     }`}
                     placeholder="Job Opportunity"
                   />
@@ -231,7 +240,9 @@ export function Contact() {
                     onChange={handleChange}
                     disabled={isSubmitting}
                     className={`w-full px-4 py-2.5 bg-background border rounded-xl focus:outline-none focus:ring-2 transition-shadow resize-none ${
-                      errors.message ? "border-red-500 focus:ring-red-500/20" : "border-border focus:ring-primary/50"
+                      errors.message
+                        ? "border-red-500 focus:ring-red-500/20"
+                        : "border-border focus:ring-primary/50"
                     }`}
                     placeholder="Hello, I would like to discuss..."
                   />

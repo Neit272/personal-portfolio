@@ -1,0 +1,88 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { projects, personalInfo } from "../src/data";
+import {
+  buildMailtoHref,
+  validateContactForm,
+} from "../src/utils/contactValidation";
+
+const repoRoot = path.resolve(__dirname, "..");
+
+describe("portfolio projects data integrity", () => {
+  it("contains unique IDs, valid categories, non-empty highlights, and existing thumbnails", () => {
+    const ids = new Set<number>();
+    const validCategories = new Set(["Fullstack", "AI & ML", "Security"]);
+
+    expect(projects.length).toBeGreaterThanOrEqual(8);
+
+    for (const project of projects) {
+      expect(ids.has(project.id), `duplicate project id ${project.id}`).toBe(false);
+      ids.add(project.id);
+
+      expect(validCategories.has(project.category)).toBe(true);
+      expect(project.highlights.length).toBeGreaterThanOrEqual(2);
+      expect(project.technologies.length).toBeGreaterThanOrEqual(3);
+
+      const thumbnailPath = path.join(repoRoot, "public", project.thumbnail.replace(/^\//, ""));
+      expect(fs.existsSync(thumbnailPath), `missing thumbnail: ${project.thumbnail}`).toBe(true);
+
+      if (project.github) {
+        expect(project.github).toMatch(/^https:\/\/github\.com\//);
+      }
+      if (project.demo) {
+        expect(project.demo).toMatch(/^https:\/\//);
+      }
+    }
+  });
+
+  it("exposes public GitHub links across Fullstack, AI & ML, and Security projects", () => {
+    const publicProjects = projects.filter((p) => Boolean(p.github));
+    expect(publicProjects.length).toBeGreaterThanOrEqual(4);
+    const categories = new Set(publicProjects.map((p) => p.category));
+    expect(categories.has("Fullstack")).toBe(true);
+    expect(categories.has("AI & ML")).toBe(true);
+    expect(categories.has("Security")).toBe(true);
+  });
+
+  it("keeps Projects.tsx and Contact.tsx free of leftover Vietnamese placeholder text", () => {
+    const projectsSrc = fs.readFileSync(path.join(repoRoot, "src/pages/Projects.tsx"), "utf8");
+    const contactSrc = fs.readFileSync(path.join(repoRoot, "src/pages/Contact.tsx"), "utf8");
+    expect(projectsSrc).not.toMatch(/Nguồn không công khai|Chưa triển khai/);
+    expect(contactSrc).not.toMatch(/alert\(/);
+    expect(contactSrc).not.toMatch(/Chế độ gửi thật/);
+  });
+});
+
+describe("contact form validation and mailto handoff", () => {
+  it("rejects empty fields, invalid email, and short messages", () => {
+    const emptyErrors = validateContactForm({ name: "", email: "", subject: "", message: "" });
+    expect(emptyErrors.name).toBeTruthy();
+    expect(emptyErrors.email).toBeTruthy();
+    expect(emptyErrors.subject).toBeTruthy();
+    expect(emptyErrors.message).toBeTruthy();
+
+    const invalidErrors = validateContactForm({
+      name: "Alice",
+      email: "not-an-email",
+      subject: "Hi",
+      message: "Too short",
+    });
+    expect(invalidErrors.email).toBeTruthy();
+    expect(invalidErrors.message).toBeTruthy();
+  });
+
+  it("accepts valid form data and builds an encoded mailto URL", () => {
+    const data = {
+      name: "Alice Recruiter",
+      email: "alice@example.com",
+      subject: "Junior Fullstack AI Role",
+      message: "Hello, we reviewed your portfolio and would like to schedule a call.",
+    };
+    expect(validateContactForm(data)).toEqual({});
+    const href = buildMailtoHref(personalInfo.email, data);
+    expect(href).toContain(`mailto:${personalInfo.email}?`);
+    expect(href).toContain("subject=Junior%20Fullstack%20AI%20Role");
+    expect(href).toContain("alice%40example.com");
+  });
+});
