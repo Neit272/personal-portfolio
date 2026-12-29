@@ -1,34 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#172530"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#bg)"/>
-  <g stroke="#1e293b" stroke-width="1" opacity="0.6">
-    <path d="M0 90 H800 M0 180 H800 M0 270 H800 M0 360 H800"/>
-    <path d="M160 0 V450 M320 0 V450 M480 0 V450 M640 0 V450"/>
+  <rect width="800" height="450" fill="#09090b"/>
+  <g stroke="#262626" stroke-width="1">
+    <path d="M40 72 H760 M40 356 H760"/>
+    <path d="M200 72 V356 M400 72 V356 M600 72 V356" stroke-dasharray="2 6" opacity="0.6"/>
+    <path d="M40 214 H760" stroke-dasharray="2 6" opacity="0.4"/>
   </g>
-  <rect x="52" y="36" width="160" height="28" rx="14" fill="#10b981" opacity="0.18"/>
-  <text x="132" y="55" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="11" font-weight="600">EDGE AI + EXTENSION</text>
-  <g transform="translate(115, 130)">
-    <rect x="0" y="0" width="190" height="170" rx="14" fill="#111827" stroke="#334155" stroke-width="1.5"/>
-    <text x="95" y="38" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Baseline Keras</text>
-    <rect x="35" y="60" width="120" height="64" rx="8" fill="#1e293b"/>
-    <text x="95" y="98" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="18" font-weight="700">25.1 KB</text>
-    <text x="95" y="149" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">13 statistical features</text>
+  <!-- Corner registration marks -->
+  <g stroke="#737373" stroke-width="1.25">
+    <path d="M24 24 H36 M24 24 V36"/>
+    <path d="M776 24 H764 M776 24 V36"/>
+    <path d="M24 426 H36 M24 426 V414"/>
+    <path d="M776 426 H764 M776 426 V414"/>
   </g>
-  <path d="M335 215 H445" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
-  <polygon points="445,205 468,215 445,225" fill="#34d399"/>
-  <text x="400" y="198" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">10.22x smaller</text>
-  <g transform="translate(495, 130)">
-    <rect x="0" y="0" width="190" height="170" rx="14" fill="#0f2922" stroke="#10b981" stroke-width="2"/>
-    <text x="95" y="38" text-anchor="middle" fill="#d1fae5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">Quantized TFLite</text>
-    <rect x="35" y="60" width="120" height="64" rx="8" fill="#064e3b"/>
-    <text x="95" y="98" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="18" font-weight="700">2.46 KB</text>
-    <text x="95" y="149" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, monospace" font-size="11">Pruned + INT8 PTQ</text>
-  </g>
-  <text x="400" y="378" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">Malicious Domain Detector</text>
-  <text x="400" y="405" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">MADONNA Paper • Flask API • Chrome Extension</text>
+  <!-- Top header bar -->
+  <rect x="40" y="34" width="154" height="24" fill="#fafafa"/>
+  <text x="117" y="50" text-anchor="middle" fill="#09090b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">EDGE AI / EXTENSION</text>
+  <text x="760" y="50" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" letter-spacing="1">FIG. 06 — MODEL COMPRESSION</text>
+  <!-- Baseline block -->
+  <rect x="86" y="120" width="224" height="184" fill="#111113" stroke="#525252" stroke-width="1.5"/>
+  <text x="198" y="152" text-anchor="middle" fill="#d4d4d8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" letter-spacing="1">BASELINE KERAS</text>
+  <line x1="112" y1="168" x2="284" y2="168" stroke="#262626" stroke-width="1"/>
+  <rect x="122" y="188" width="152" height="58" fill="#18181b" stroke="#404040" stroke-width="1"/>
+  <text x="198" y="224" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="22" font-weight="700">25.1 KB</text>
+  <text x="198" y="274" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">25,108 B — FP32 WEIGHTS</text>
+  <text x="198" y="290" text-anchor="middle" fill="#737373" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10">13 LEXICAL / DNS / WHOIS</text>
+  <!-- Arrow + ratio -->
+  <text x="400" y="192" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" font-weight="700">10.22x</text>
+  <text x="400" y="207" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" letter-spacing="0.8">SMALLER</text>
+  <line x1="330" y1="220" x2="454" y2="220" stroke="#fafafa" stroke-width="2"/>
+  <polygon points="454,213 470,220 454,227" fill="#fafafa"/>
+  <!-- Relative footprint bar -->
+  <rect x="330" y="246" width="140" height="6" fill="#262626"/>
+  <rect x="330" y="246" width="14" height="6" fill="#fafafa"/>
+  <text x="400" y="268" text-anchor="middle" fill="#737373" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5">PRUNED + INT8 PTQ</text>
+  <!-- Quantized block (inverted highlight) -->
+  <rect x="490" y="120" width="224" height="184" fill="#18181b" stroke="#fafafa" stroke-width="2"/>
+  <rect x="490" y="120" width="224" height="6" fill="#fafafa"/>
+  <text x="602" y="152" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" font-weight="700" letter-spacing="1">QUANTIZED TFLITE</text>
+  <line x1="516" y1="168" x2="688" y2="168" stroke="#404040" stroke-width="1"/>
+  <rect x="526" y="188" width="152" height="58" fill="#fafafa"/>
+  <text x="602" y="224" text-anchor="middle" fill="#09090b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="22" font-weight="700">2.46 KB</text>
+  <text x="602" y="274" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">2,456 B — INT8 RUNTIME</text>
+  <text x="602" y="290" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10">FLASK API + CHROME EXT.</text>
+  <!-- Footer title strip -->
+  <text x="40" y="394" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.4">Malicious Domain Detector</text>
+  <text x="40" y="416" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">MADONNA Paper · RFC Hostname Validation · Flask API</text>
+  <text x="760" y="394" text-anchor="end" fill="#fafafa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20" font-weight="700">10.22x</text>
+  <text x="760" y="416" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">COMPRESSION RATIO</text>
 </svg>

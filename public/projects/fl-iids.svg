@@ -1,40 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="100%" stop-color="#111c33"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#22d3ee"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#bg)"/>
-  <g stroke="#1e293b" stroke-width="1" opacity="0.6">
-    <path d="M0 90 H800 M0 180 H800 M0 270 H800 M0 360 H800"/>
-    <path d="M160 0 V450 M320 0 V450 M480 0 V450 M640 0 V450"/>
+  <rect width="800" height="450" fill="#09090b"/>
+  <g stroke="#262626" stroke-width="1">
+    <path d="M40 72 H760 M40 356 H760"/>
+    <path d="M160 72 V356 M320 72 V356 M480 72 V356 M640 72 V356" stroke-dasharray="2 6" opacity="0.65"/>
+    <path d="M40 166 H760 M40 262 H760" stroke-dasharray="2 6" opacity="0.4"/>
   </g>
-  <g stroke="url(#accent)" stroke-width="2" opacity="0.7">
-    <line x1="400" y1="125" x2="210" y2="290"/>
-    <line x1="400" y1="125" x2="400" y2="290"/>
-    <line x1="400" y1="125" x2="590" y2="290"/>
+  <!-- Corner registration marks -->
+  <g stroke="#737373" stroke-width="1.25">
+    <path d="M24 24 H36 M24 24 V36"/>
+    <path d="M776 24 H764 M776 24 V36"/>
+    <path d="M24 426 H36 M24 426 V414"/>
+    <path d="M776 426 H764 M776 426 V414"/>
   </g>
-  <rect x="315" y="75" width="170" height="58" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-  <text x="400" y="102" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">FLOWER SERVER</text>
-  <text x="400" y="121" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11">FedAvg Aggregation</text>
+  <!-- Top header bar -->
+  <rect x="40" y="34" width="118" height="24" fill="#fafafa"/>
+  <text x="99" y="50" text-anchor="middle" fill="#09090b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">AI / SECURITY</text>
+  <text x="760" y="50" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" letter-spacing="1">FIG. 05 — FEDERATED TOPOLOGY</text>
+  <!-- Signal lines -->
+  <g stroke="#e4e4e7" stroke-width="1.5" fill="none">
+    <line x1="400" y1="162" x2="400" y2="250"/>
+    <path d="M400 186 H190 V250"/>
+    <path d="M400 186 H610 V250"/>
+  </g>
+  <g fill="#fafafa">
+    <circle cx="400" cy="186" r="3"/>
+    <circle cx="190" cy="250" r="3"/>
+    <circle cx="400" cy="250" r="3"/>
+    <circle cx="610" cy="250" r="3"/>
+  </g>
+  <text x="295" y="178" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" letter-spacing="0.8">WEIGHTS Δw</text>
+  <text x="505" y="178" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="9.5" letter-spacing="0.8">FEDAVG SYNC</text>
+  <!-- Flower Server Node -->
+  <rect x="290" y="96" width="220" height="66" fill="#18181b" stroke="#fafafa" stroke-width="1.75"/>
+  <rect x="290" y="96" width="8" height="66" fill="#fafafa"/>
+  <text x="404" y="124" text-anchor="middle" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="0.8">FLOWER SERVER</text>
+  <text x="404" y="144" text-anchor="middle" fill="#d4d4d8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">FedAvg Global Aggregation</text>
+  <!-- Edge Client Nodes -->
   <g>
-    <rect x="135" y="275" width="150" height="62" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-    <text x="210" y="303" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Edge Client 1</text>
-    <text x="210" y="322" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">UNSW-NB15 + DEM</text>
-    <rect x="325" y="275" width="150" height="62" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-    <text x="400" y="303" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Edge Client 2</text>
-    <text x="400" y="322" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">UNSW-NB15 + LGB</text>
-    <rect x="515" y="275" width="150" height="62" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
-    <text x="590" y="303" text-anchor="middle" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Edge Client N</text>
-    <text x="590" y="322" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Incremental Rounds</text>
+    <rect x="104" y="250" width="172" height="72" fill="#111113" stroke="#737373" stroke-width="1.25"/>
+    <text x="190" y="280" text-anchor="middle" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Edge Client 01</text>
+    <line x1="128" y1="291" x2="252" y2="291" stroke="#262626" stroke-width="1"/>
+    <text x="190" y="309" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">UNSW-NB15 + DEM</text>
+
+    <rect x="314" y="250" width="172" height="72" fill="#111113" stroke="#737373" stroke-width="1.25"/>
+    <text x="400" y="280" text-anchor="middle" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Edge Client 02</text>
+    <line x1="338" y1="291" x2="462" y2="291" stroke="#262626" stroke-width="1"/>
+    <text x="400" y="309" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">UNSW-NB15 + LGB</text>
+
+    <rect x="524" y="250" width="172" height="72" fill="#111113" stroke="#737373" stroke-width="1.25"/>
+    <text x="610" y="280" text-anchor="middle" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600">Edge Client N</text>
+    <line x1="548" y1="291" x2="672" y2="291" stroke="#262626" stroke-width="1"/>
+    <text x="610" y="309" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">Incremental Rounds</text>
   </g>
-  <rect x="52" y="36" width="128" height="28" rx="14" fill="#0ea5e9" opacity="0.18"/>
-  <text x="116" y="55" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="11" font-weight="600">AI &amp; SECURITY</text>
-  <text x="400" y="396" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">FL-IIDS</text>
-  <text x="400" y="422" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="13">83.71% R3 Accuracy (+2.12% vs Baseline)</text>
+  <!-- Footer title strip -->
+  <text x="40" y="394" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.4">FL-IIDS</text>
+  <text x="40" y="416" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">Federated Incremental Intrusion Detection System</text>
+  <text x="760" y="394" text-anchor="end" fill="#fafafa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20" font-weight="700">83.71%</text>
+  <text x="760" y="416" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">R3 ACCURACY (+2.12% VS BASELINE)</text>
 </svg>

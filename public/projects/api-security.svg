@@ -1,32 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#14111d"/>
-      <stop offset="100%" stop-color="#1e1b2e"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#bg)"/>
-  <g stroke="#2e2845" stroke-width="1" opacity="0.6">
-    <path d="M0 90 H800 M0 180 H800 M0 270 H800 M0 360 H800"/>
-    <path d="M160 0 V450 M320 0 V450 M480 0 V450 M640 0 V450"/>
+  <rect width="800" height="450" fill="#09090b"/>
+  <g stroke="#262626" stroke-width="1">
+    <path d="M40 72 H760 M40 356 H760"/>
+    <path d="M160 72 V356 M400 72 V356 M640 72 V356" stroke-dasharray="2 6" opacity="0.6"/>
+    <path d="M40 214 H760" stroke-dasharray="2 6" opacity="0.4"/>
   </g>
-  <rect x="52" y="36" width="146" height="28" rx="14" fill="#a78bfa" opacity="0.18"/>
-  <text x="125" y="55" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="11" font-weight="600">API SECURITY</text>
-  <g>
-    <rect x="75" y="165" width="140" height="86" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-    <text x="145" y="203" text-anchor="middle" fill="#f4f4f5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Client</text>
-    <text x="145" y="226" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">JWT / API Key</text>
-    <path d="M215 208 H278" stroke="#a78bfa" stroke-width="2.5"/>
-    <rect x="278" y="135" width="244" height="146" rx="16" fill="#231c38" stroke="#a78bfa" stroke-width="2"/>
-    <text x="400" y="176" text-anchor="middle" fill="#ede9fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Kong API Gateway</text>
-    <text x="400" y="206" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="12">AuthN • Rate Limiting</text>
-    <text x="400" y="228" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="12">Token Revocation Check</text>
-    <text x="400" y="254" text-anchor="middle" fill="#a78bfa" font-family="ui-monospace, monospace" font-size="11">Fail-Closed Blacklist</text>
-    <path d="M522 208 H585" stroke="#a78bfa" stroke-width="2.5"/>
-    <rect x="585" y="165" width="140" height="86" rx="12" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-    <text x="655" y="203" text-anchor="middle" fill="#f4f4f5" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Express + DB</text>
-    <text x="655" y="226" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="11">Splunk HEC Logs</text>
+  <!-- Corner registration marks -->
+  <g stroke="#737373" stroke-width="1.25">
+    <path d="M24 24 H36 M24 24 V36"/>
+    <path d="M776 24 H764 M776 24 V36"/>
+    <path d="M24 426 H36 M24 426 V414"/>
+    <path d="M776 426 H764 M776 426 V414"/>
   </g>
-  <text x="400" y="378" text-anchor="middle" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" font-weight="700">API Security Gateway</text>
-  <text x="400" y="405" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace, monospace" font-size="13">Kong • Express • JWT Blacklist • Splunk</text>
+  <!-- Top header bar -->
+  <rect x="40" y="34" width="126" height="24" fill="#fafafa"/>
+  <text x="103" y="50" text-anchor="middle" fill="#09090b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">API SECURITY</text>
+  <text x="760" y="50" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" letter-spacing="1">FIG. 07 — DEFENSE IN DEPTH</text>
+  <!-- Flow arrows -->
+  <g stroke="#fafafa" stroke-width="1.75">
+    <line x1="208" y1="214" x2="262" y2="214"/>
+    <line x1="538" y1="214" x2="592" y2="214"/>
+  </g>
+  <polygon points="262,208 274,214 262,220" fill="#fafafa"/>
+  <polygon points="592,208 604,214 592,220" fill="#fafafa"/>
+  <!-- Client node -->
+  <rect x="64" y="162" width="144" height="104" fill="#111113" stroke="#737373" stroke-width="1.25"/>
+  <text x="136" y="202" text-anchor="middle" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Client</text>
+  <line x1="88" y1="216" x2="184" y2="216" stroke="#262626" stroke-width="1"/>
+  <text x="136" y="238" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">JWT / API Key</text>
+  <!-- Central Kong Gateway node -->
+  <rect x="274" y="122" width="264" height="184" fill="#18181b" stroke="#fafafa" stroke-width="2"/>
+  <rect x="274" y="122" width="264" height="28" fill="#fafafa"/>
+  <text x="406" y="140" text-anchor="middle" fill="#09090b" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">KONG API GATEWAY</text>
+  <text x="406" y="182" text-anchor="middle" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700">Policy Enforcement</text>
+  <line x1="306" y1="198" x2="506" y2="198" stroke="#404040" stroke-width="1"/>
+  <text x="406" y="222" text-anchor="middle" fill="#d4d4d8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">AuthN · Rate Limiting</text>
+  <text x="406" y="244" text-anchor="middle" fill="#d4d4d8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">SHA-256 Token Revocation</text>
+  <rect x="314" y="262" width="184" height="26" fill="#09090b" stroke="#a3a3a3" stroke-width="1"/>
+  <text x="406" y="279" text-anchor="middle" fill="#fafafa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" font-weight="700">FAIL-CLOSED -> HTTP 503</text>
+  <!-- Backend node -->
+  <rect x="604" y="162" width="144" height="104" fill="#111113" stroke="#737373" stroke-width="1.25"/>
+  <text x="676" y="202" text-anchor="middle" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Express + DB</text>
+  <line x1="628" y1="216" x2="724" y2="216" stroke="#262626" stroke-width="1"/>
+  <text x="676" y="238" text-anchor="middle" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10.5">Splunk HEC Logs</text>
+  <!-- Footer title strip -->
+  <text x="40" y="394" fill="#fafafa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.4">API Security Gateway</text>
+  <text x="40" y="416" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11.5">Kong · Express · SQLite Blacklist · Docker · Splunk</text>
+  <text x="760" y="394" text-anchor="end" fill="#fafafa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="20" font-weight="700">401 / 503</text>
+  <text x="760" y="416" text-anchor="end" fill="#a3a3a3" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11">STRICT ENFORCEMENT</text>
 </svg>

@@ -6,12 +6,13 @@ Personal engineering portfolio built with React 19, TypeScript, Vite, Tailwind C
 
 ## Key Features
 
-- **Home:** Introduction, career focus, quick links to projects, and direct CV download (`/CV.pdf`).
-- **Resume:** Tabbed experience and education timeline with responsive layout.
-- **Skills:** Categorized technical stack (AI & ML, Web Development, Cybersecurity), TOEIC certification, and languages.
-- **Projects:** 9 curated projects across **Fullstack**, **AI & ML**, and **Security** with category filters, technology filters, keyword search, concrete engineering highlights, live demos, and public GitHub links (including **Agent Office** pixel-art telemetry studio).
-- **Contact:** Accessible inline validation with Web3Forms integration and honest `mailto:` fallback when form delivery credentials are not configured.
-- **Dark Mode:** Light and dark theme support.
+- **Monochrome Architectural System:** Strictly black, white, and calibrated neutral zinc palette with native `color-scheme` / `light-dark()` Light & Dark theming, self-hosted `Schibsted Grotesk Variable` and `JetBrains Mono Variable` fonts, sharp `0px` geometry, and monochrome SVG technical schematics.
+- **Home:** Asymmetric editorial hero, interactive Selected Works contact sheet with sticky preview stage, three-discipline engineering focus grid, and direct CV download (`/CV.pdf`).
+- **Resume:** Print-style dossier with sticky personal details and filterable Experience/Education timeline (`All`, `Experience`, `Education`).
+- **Skills:** 3-column hairline-divided technical stack matrix (AI & ML, Web Development, Cybersecurity), TOEIC `950 / 990` certification ledger, languages, and core practices.
+- **Projects:** 9 curated projects across **Fullstack**, **AI & ML**, and **Security** with featured lead view, search, category and technology filters, native `<dialog>` case-study inspector (with optional color preview toggle for screenshots), live demos, and public GitHub links.
+- **Contact:** Accessible monochrome inline validation with Web3Forms integration and honest `mailto:` fallback when form delivery credentials are not configured.
+- **Dark Mode:** Two-state system-aware Light/Dark override (`src/utils/theme.ts`) persisted in `localStorage` with FOUC-prevention inline script.
 
 ## Local Setup & Verification
 
@@ -34,4 +35,5 @@ Vitest (`tests/portfolio.test.ts`) validates:
 
 - Project ID uniqueness, valid categories, required highlights/technologies, HTTPS URL format, and existence of every thumbnail in `public/projects/`.
 - Public GitHub repository coverage across Fullstack, AI & ML, and Security.
+- Strict monochrome invariants: native `color-scheme` / `light-dark()` tokens with zero violet rules, neutral grayscale custom SVGs, and zero chromatic Tailwind utilities in `src/**/*.{ts,tsx}`.
 - Contact form validation boundaries and encoded `mailto:` fallback generation.

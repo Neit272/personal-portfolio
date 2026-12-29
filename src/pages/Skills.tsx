@@ -2,96 +2,137 @@ import { PageTransition } from "../components/PageTransition";
 import { skills, certifications } from "../data";
 
 export function Skills() {
-  // Group technical skills by category
   const technicalCategories = Array.from(
     new Set(skills.technical.map((s) => s.category))
   );
 
   return (
     <PageTransition>
-      <div className="max-w-4xl mx-auto space-y-12">
+      <div className="space-y-12 py-10 lg:py-14">
         <div className="space-y-2">
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Skills & Expertise</h1>
-          <p className="text-muted-foreground text-lg">A comprehensive overview of my technical skills, certifications, and languages.</p>
+          <h1 className="text-4xl font-extrabold tracking-[-0.035em] text-foreground sm:text-5xl">
+            Skills &amp; Expertise
+          </h1>
+          <p className="max-w-[60ch] text-base text-muted-foreground sm:text-lg">
+            Technical capabilities across fullstack engineering, applied AI, and
+            information security.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Technical Skills */}
-          <section className="space-y-8">
-            <h2 className="text-2xl font-semibold border-b border-border pb-2">Technical Skills</h2>
-            
-            <div className="space-y-8">
-              {technicalCategories.map((category) => (
-                <div key={category} className="space-y-4">
-                  <h3 className="text-lg font-medium text-primary">{category}</h3>
-                  <div className="flex flex-wrap gap-3">
-                    {skills.technical
-                      .filter((s) => s.category === category)
-                      .map((skill) => (
-                        <span key={skill.name} className="px-3 py-1.5 bg-card border border-border rounded-lg text-sm font-medium shadow-sm hover:shadow-md hover:border-primary/50 transition-all duration-300">
-                          {skill.name}
-                        </span>
-                      ))}
+        {/* 3-column hairline-divided Technical Matrix */}
+        <section aria-label="Technical Skills" className="space-y-4">
+          <h2 className="text-2xl font-bold tracking-tight text-foreground">
+            Technical Stack
+          </h2>
+          <div className="grid grid-cols-1 divide-y divide-border border border-border bg-card md:grid-cols-3 md:divide-x md:divide-y-0">
+            {technicalCategories.map((category, idx) => {
+              const items = skills.technical.filter(
+                (s) => s.category === category
+              );
+              return (
+                <div key={category} className="flex flex-col p-6 sm:p-7">
+                  <div className="mb-5 flex items-baseline justify-between gap-2 border-b border-border pb-3">
+                    <h3 className="text-lg font-bold tracking-tight text-foreground">
+                      {category}
+                    </h3>
+                    <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                      0{idx + 1}
+                    </span>
                   </div>
+                  <ul className="divide-y divide-border text-sm">
+                    {items.map((skill) => (
+                      <li
+                        key={skill.name}
+                        className="py-2.5 text-foreground first:pt-0 last:pb-0"
+                      >
+                        {skill.name}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              ))}
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Lower asymmetric band: Certifications + Languages & Practices */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <section className="space-y-4 lg:col-span-7">
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              Certifications
+            </h2>
+            <div className="space-y-4">
+              {certifications.map((cert) => {
+                const [scoreValue, scoreTotal] = cert.score.split("/").map((p) => p.trim());
+                return (
+                  <article
+                    key={cert.id}
+                    className="flex flex-col justify-between gap-8 bg-foreground p-8 text-background"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-background/20 pb-6">
+                      <div>
+                        <h3 className="text-2xl font-bold tracking-tight">
+                          {cert.title}
+                        </h3>
+                        <p className="mt-1 font-mono text-xs text-background/75">
+                          {cert.issuer} / {cert.issued}
+                        </p>
+                      </div>
+
+                      <div className="font-mono tabular-nums">
+                        <span className="text-4xl font-bold sm:text-5xl">
+                          {scoreValue}
+                        </span>
+                        {scoreTotal && (
+                          <span className="ml-1 text-base text-background/70">
+                            / {scoreTotal}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <p className="max-w-[56ch] text-sm leading-relaxed text-background/85">
+                      {cert.description}
+                    </p>
+                  </article>
+                );
+              })}
             </div>
           </section>
 
-          <div className="space-y-8">
-            {/* Certifications */}
-            <section className="space-y-6">
-              <h2 className="text-2xl font-semibold border-b border-border pb-2">
-                Certifications
-              </h2>
-              <div className="space-y-4">
-                {certifications.map((cert) => (
-                  <div key={cert.id} className="bg-card border border-border rounded-xl p-4 shadow-sm space-y-2 hover:border-primary/50 transition-all">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h3 className="font-semibold text-lg">{cert.title}</h3>
-                        <p className="text-sm text-muted-foreground">
-                          {cert.issuer} · {cert.issued}
-                        </p>
-                      </div>
-                      <span className="px-3 py-1 bg-primary/10 text-primary font-bold text-sm rounded-full whitespace-nowrap">
-                        {cert.score}
-                      </span>
-                    </div>
-                    <p className="text-sm text-muted-foreground">{cert.description}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* Soft Skills */}
-            <section className="space-y-6">
-              <h2 className="text-2xl font-semibold border-b border-border pb-2">Soft Skills</h2>
-              <div className="flex flex-wrap gap-3">
-                {skills.soft.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-4 py-2 bg-card border border-border rounded-xl text-sm font-medium shadow-sm"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </section>
-
-            {/* Languages */}
-            <section className="space-y-6">
-              <h2 className="text-2xl font-semibold border-b border-border pb-2">
+          <div className="space-y-8 lg:col-span-5">
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold tracking-tight text-foreground">
                 Languages
               </h2>
-              <div className="space-y-4">
+              <ul className="divide-y divide-border border border-border bg-card">
                 {skills.languages.map((lang) => (
-                  <div key={lang.name} className="bg-card border border-border rounded-xl p-4 shadow-sm flex flex-col gap-1">
-                    <span className="font-semibold text-lg">{lang.name}</span>
-                    <span className="text-sm text-muted-foreground">{lang.proficiency}</span>
-                  </div>
+                  <li key={lang.name} className="space-y-1 p-5">
+                    <p className="text-base font-bold text-foreground">
+                      {lang.name}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {lang.proficiency}
+                    </p>
+                  </li>
                 ))}
-              </div>
+              </ul>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold tracking-tight text-foreground">
+                Core Practices
+              </h2>
+              <ul className="flex flex-wrap gap-2">
+                {skills.soft.map((skill) => (
+                  <li
+                    key={skill}
+                    className="border border-border bg-card px-3 py-1.5 text-sm text-foreground"
+                  >
+                    {skill}
+                  </li>
+                ))}
+              </ul>
             </section>
           </div>
         </div>
@@ -99,4 +140,3 @@ export function Skills() {
     </PageTransition>
   );
 }
-

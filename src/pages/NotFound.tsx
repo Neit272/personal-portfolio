@@ -5,18 +5,22 @@ import { PageTransition } from "../components/PageTransition";
 export function NotFound() {
   return (
     <PageTransition>
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6">
-        <h1 className="text-6xl md:text-8xl font-bold text-primary">404</h1>
-        <h2 className="text-2xl md:text-3xl font-semibold text-foreground">Page Not Found</h2>
-        <p className="text-muted-foreground max-w-md text-lg">
-          Oops! The page you are looking for doesn't exist or has been moved.
+      <div className="flex min-h-[60dvh] flex-col items-center justify-center space-y-6 py-16 text-center">
+        <p className="font-mono text-7xl font-bold tracking-tight text-foreground tabular-nums sm:text-9xl">
+          404
+        </p>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+          Page not found
+        </h1>
+        <p className="max-w-md text-base text-muted-foreground">
+          The route you requested does not exist or has been moved.
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors shadow-sm"
+          className="inline-flex min-h-11 items-center gap-2 bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-85"
         >
-          <ArrowLeft size={18} />
-          Back to Home
+          <ArrowLeft size={16} strokeWidth={1.6} aria-hidden="true" />
+          <span>Back to Home</span>
         </Link>
       </div>
     </PageTransition>
