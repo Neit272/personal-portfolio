@@ -26,6 +26,7 @@ export const personalInfo = {
   objective:
     "To engineer scalable, secure fullstack products that bridge modern web interfaces, backend systems, and practical AI capabilities to deliver real value to users.",
   github: "https://github.com/Neit272",
+  portfolioRepo: "https://github.com/Neit272/personal-portfolio",
   linkedin: "https://www.linkedin.com/in/trtieens/",
 };
 
@@ -173,8 +174,7 @@ export const projects: ProjectItem[] = [
       "Tailwind CSS",
       "Hanzi Writer",
     ],
-    // Ready to publish: "https://github.com/Neit272/chinese-learn"
-    github: null,
+    github: "https://github.com/Neit272/chinese-learn",
     demo: "https://chinese-learn-hehe.vercel.app/",
   },
   {
@@ -199,8 +199,7 @@ export const projects: ProjectItem[] = [
       "Google GenAI",
       "Zustand",
     ],
-    // Ready to publish: "https://github.com/Neit272/tarot-platform"
-    github: null,
+    github: "https://github.com/Neit272/tarot-platform",
     demo: "https://tinh-van-tarot.vercel.app/",
   },
   {
@@ -297,5 +296,29 @@ export const projects: ProjectItem[] = [
     ],
     github: null,
     demo: "https://chill-time-for-you.vercel.app",
+  },
+  {
+    id: 9,
+    title: "Agent Office",
+    category: "AI & ML",
+    description:
+      "Standalone 16-bit pixel-art virtual studio that visualizes live AI coding agent activity, subagents, and token cache telemetry with zero runtime dependencies and zero LLM token overhead.",
+    highlights: [
+      "Read-only transcript tailing and secret-redacted lifecycle hooks (0 extra LLM calls)",
+      "480x270 pixel studio with BFS pathfinding, activity-reactive monitors, and Demo mode",
+      "Pure Node.js SSE collector and Vanilla TS frontend verified by 10 Vitest tests",
+    ],
+    thumbnail: "/projects/agent-office.png",
+    technologies: [
+      "TypeScript",
+      "Node.js",
+      "Canvas 2D",
+      "SSE",
+      "Vite",
+      "Vitest",
+      "Python",
+    ],
+    github: "https://github.com/Neit272/agent-office",
+    demo: null,
   },
 ];

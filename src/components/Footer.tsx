@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Github, Linkedin, Mail, Code2 } from "lucide-react";
 import { personalInfo } from "../data";
 
 export function Footer() {
@@ -9,6 +9,16 @@ export function Footer() {
           © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
         </p>
         <div className="flex items-center gap-4">
+          <a
+            href={personalInfo.portfolioRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary transition-colors"
+            aria-label="Portfolio source code on GitHub"
+          >
+            <Code2 size={16} />
+            <span>Source</span>
+          </a>
           <a
             href={personalInfo.github}
             target="_blank"

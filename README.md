@@ -9,7 +9,7 @@ Personal engineering portfolio built with React 19, TypeScript, Vite, Tailwind C
 - **Home:** Introduction, career focus, quick links to projects, and direct CV download (`/CV.pdf`).
 - **Resume:** Tabbed experience and education timeline with responsive layout.
 - **Skills:** Categorized technical stack (AI & ML, Web Development, Cybersecurity), TOEIC certification, and languages.
-- **Projects:** 8 curated projects across **Fullstack**, **AI & ML**, and **Security** with category filters, technology filters, keyword search, concrete engineering highlights, live demos, and public GitHub links.
+- **Projects:** 9 curated projects across **Fullstack**, **AI & ML**, and **Security** with category filters, technology filters, keyword search, concrete engineering highlights, live demos, and public GitHub links (including **Agent Office** pixel-art telemetry studio).
 - **Contact:** Accessible inline validation with Web3Forms integration and honest `mailto:` fallback when form delivery credentials are not configured.
 - **Dark Mode:** Light and dark theme support.
 

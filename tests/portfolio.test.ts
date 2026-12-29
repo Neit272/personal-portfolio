@@ -14,7 +14,7 @@ describe("portfolio projects data integrity", () => {
     const ids = new Set<number>();
     const validCategories = new Set(["Fullstack", "AI & ML", "Security"]);
 
-    expect(projects.length).toBeGreaterThanOrEqual(8);
+    expect(projects.length).toBeGreaterThanOrEqual(9);
 
     for (const project of projects) {
       expect(ids.has(project.id), `duplicate project id ${project.id}`).toBe(false);
@@ -38,11 +38,21 @@ describe("portfolio projects data integrity", () => {
 
   it("exposes public GitHub links across Fullstack, AI & ML, and Security projects", () => {
     const publicProjects = projects.filter((p) => Boolean(p.github));
-    expect(publicProjects.length).toBeGreaterThanOrEqual(4);
+    expect(publicProjects.length).toBeGreaterThanOrEqual(7);
     const categories = new Set(publicProjects.map((p) => p.category));
     expect(categories.has("Fullstack")).toBe(true);
     expect(categories.has("AI & ML")).toBe(true);
     expect(categories.has("Security")).toBe(true);
+
+    const byTitle = new Map(projects.map((p) => [p.title, p]));
+    expect(byTitle.get("Chinese Learn")?.github).toBe("https://github.com/Neit272/chinese-learn");
+    expect(byTitle.get("Arcanum Tarot")?.github).toBe("https://github.com/Neit272/tarot-platform");
+    expect(byTitle.get("Agent Office")?.github).toBe("https://github.com/Neit272/agent-office");
+    expect(byTitle.get("Agent Office")?.thumbnail).toBe("/projects/agent-office.png");
+
+    expect(personalInfo.portfolioRepo).toBe("https://github.com/Neit272/personal-portfolio");
+    const footerSrc = fs.readFileSync(path.join(repoRoot, "src/components/Footer.tsx"), "utf8");
+    expect(footerSrc).toContain("personalInfo.portfolioRepo");
   });
 
   it("keeps Projects.tsx and Contact.tsx free of leftover Vietnamese placeholder text", () => {
