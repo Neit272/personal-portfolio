@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Code2 } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import { personalInfo } from "../data";
 
 export function Footer() {
@@ -17,44 +17,34 @@ export function Footer() {
           </p>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <a
-            href={personalInfo.portfolioRepo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-8 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            aria-label="Portfolio source code on GitHub"
-          >
-            <Code2 size={15} strokeWidth={1.6} aria-hidden="true" />
-            <span>Source</span>
-          </a>
+        <nav aria-label="Footer" className="flex items-center gap-2">
           <a
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-8 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-9 min-w-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
             aria-label="GitHub profile"
+            title="GitHub"
           >
-            <Github size={15} strokeWidth={1.6} aria-hidden="true" />
-            <span>GitHub</span>
+            <Github size={18} strokeWidth={1.6} aria-hidden="true" />
           </a>
           <a
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-8 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-9 min-w-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
             aria-label="LinkedIn profile"
+            title="LinkedIn"
           >
-            <Linkedin size={15} strokeWidth={1.6} aria-hidden="true" />
-            <span>LinkedIn</span>
+            <Linkedin size={18} strokeWidth={1.6} aria-hidden="true" />
           </a>
           <a
             href={`mailto:${personalInfo.email}`}
-            className="inline-flex min-h-8 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex min-h-9 min-w-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
             aria-label="Send email"
+            title="Email"
           >
-            <Mail size={15} strokeWidth={1.6} aria-hidden="true" />
-            <span>Email</span>
+            <Mail size={18} strokeWidth={1.6} aria-hidden="true" />
           </a>
         </nav>
       </div>

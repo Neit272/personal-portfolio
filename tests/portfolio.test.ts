@@ -65,7 +65,8 @@ describe("portfolio projects data integrity", () => {
 
     expect(personalInfo.portfolioRepo).toBe("https://github.com/Neit272/personal-portfolio");
     const footerSrc = fs.readFileSync(path.join(repoRoot, "src/components/Footer.tsx"), "utf8");
-    expect(footerSrc).toContain("personalInfo.portfolioRepo");
+    expect(footerSrc).not.toContain("personalInfo.portfolioRepo");
+    expect(footerSrc).not.toContain(">Source<");
   });
 
   it("keeps Projects.tsx and Contact.tsx free of leftover Vietnamese placeholder text", () => {
